@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+
+<style>
+    /* used for the padding around the main contents of the webpage */
+
+    .bodyPadding {
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+
+</style>
+
+<!-- importing css style sheets-->
+<link rel="stylesheet" href="css/columns.css">
+<link rel="stylesheet" href="css/button.css">
+<link rel="stylesheet" href="css/grid.css">
+<link rel="stylesheet" href="css/rectangle.css">
+<link rel="stylesheet" href="css/calculator.css">
+
+<!-- page header-->
+<header style="font-family: Arial, Helvetica, sans-serif; background-color: lightgreen;">
+
+    <!-- page heading-->
+    <h1 style="text-align: center;">Dice Roller and Calculator</h1>
+
+    <!-- meta tags-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</header>
+
+<!-- page body-->
+
+<body style="font-family: Arial, Helvetica, sans-serif;  background-color: lightgreen;" class="bodyPadding">
+
+    <!-- splitting the page into two columns-->
+    <div class="row">
+
+        <!-- column to hold random number generator-->
+        <div class="column" class="center">
+            <!-- background-->
+            <div style="text-align: center;">
+                <div class="rectangle">
+                    <br>
+
+                    <!-- optional text explaining dice-->
+                    <button class="infoButton" onclick="toggleText()">Dice Explanation</button>
+                    <div id="Explanation" style="display:none;" class="bodyPadding">
+                        <p>D4 - A four sided dice. Generates a number between 1-4 inclusive.</p>
+                        <p>D6 - A six sided dice. Generates a number between 1-6 inclusive.</p>
+                        <p>D8 - An eight sided dice. Generates a number between 1-8 inclusive.</p>
+                        <p>D10 Normal - A ten sided dice. Generates a number between 1-10 inclusive.</p>
+                        <p>D10 Special - A ten sided dice. Generates a multiple of ten between 10-100 inclusive.</p>
+                        <p>D12 - A twelve sided dice. Generates a number between 1-12 inclusive.</p>
+                        <p>D20 - A twenty sided dice. Generates a number between 1-20 inclusive.</p>
+                        <p>D100 - A one hundred sided dice. Generates a number between 1-100 inclusive.</p>
+                        <br>
+                    </div>
+                    <br>
+
+                    <!-- results of dice roll-->
+                    <h2 style="text-align: center;"> Result: </h2>
+                    <h2 style="text-align: center;" id="result">--</h2>
+
+                    <!-- grid for displaying buttoms-->
+                    <!-- buttons used to roll dice-->
+
+                    <div class="buttonLayout">
+
+                        <div><button class="diceButton" id="d4">D4</button></div>
+                        <div><button class="diceButton" id="d6">D6</button></div>
+                        <div><button class="diceButton" id="d8">D8</button></div>
+                        <div><button class="diceButton" id="d101">D10 Normal</button></div>
+                        <div><button class="diceButton" id="d102">D10 Special</button></div>
+                        <div><button class="diceButton" id="d12">D12</button></div>
+                        <div><button class="diceButton" id="d20">D20</button></div>
+                        <div><button class="diceButton" id="d100">D100</button></div>
+
+                    </div>
+                </div>
+            </div>
+            <br>
+        </div>
+
+        <!-- Second column-->
+        <div class="column">
+
+            <!-- background-->
+            <div style="text-align: center;">
+                <div class="rectangle">
+                    <br>
+                    <br>
+                    <!-- calculator -->
+                    <!-- following https://www.freecodecamp.org/news/how-to-build-an-html-calculator-app-from-scratch-using-javascript-4454b8714b98/
+               tutorial as minimal javascript skills-->
+                    <!-- (project partially made to practice JS skills)-->
+
+                    <div class="calculator">
+                        <div class="calculator__display">0</div>
+
+                        <!-- setting up calc keys-->
+                        <div class="calculator__keys">
+
+                            <!-- operator keys-->
+                            <button class="key--operator" data-action="add">+</button>
+                            <button class="key--operator" data-action="subtract">-</button>
+                            <button class="key--operator" data-action="multiply">&times;</button>
+                            <button class="key--operator" data-action="divide">÷</button>
+
+                            <!-- number keys-->
+                            <button>7</button>
+                            <button>8</button>
+                            <button>9</button>
+                            <button>4</button>
+                            <button>5</button>
+                            <button>6</button>
+                            <button>1</button>
+                            <button>2</button>
+                            <button>3</button>
+                            <button>0</button>
+
+                            <!-- other keys -->
+                            <button data-action="decimal">.</button>
+                            <button data-action="clear">AC</button>
+                            <button class="key--equal" data-action="calculate">=</button>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br>
+    </div>
+
+    </div>
+
+</body>
+
+<!-- retriving javascript files-->
+<script src="javascript/toggleText.js"></script>
+<script src="javascript/randomNumber.js"></script>
+<script src="javascript/calculator.js"></script>
+
+<!-- page footer-->
+<footer style="font-family: Arial, Helvetica, sans-serif;">
+    <div style="text-align: center;">
+        <p>Content copyright © 2026.</p>
+</footer>
+
+</html>
